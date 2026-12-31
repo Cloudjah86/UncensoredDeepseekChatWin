@@ -244,9 +244,11 @@ SECRET_VALUE = "super-secret-value-123"
 
 
 def test_build_llama_command_contains_pinned_flags_without_api_key() -> None:
-    command = launcher.build_llama_command(Path("/opt/llama-server"), Path("/models/m.gguf"), 32768)
-    assert command[0] == "/opt/llama-server"
-    assert command[command.index("-m") + 1] == "/models/m.gguf"
+    binary = Path("/opt/llama-server")
+    model = Path("/models/m.gguf")
+    command = launcher.build_llama_command(binary, model, 32768)
+    assert command[0] == str(binary)
+    assert command[command.index("-m") + 1] == str(model)
     assert command[command.index("--alias") + 1] == "deepseek-v4-uncensored"
     assert command[command.index("--ctx-size") + 1] == "32768"
     assert "--jinja" in command
